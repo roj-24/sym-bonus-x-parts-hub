@@ -1,76 +1,247 @@
-# Corner Shop Project
 
-The working shop project follows this path:
+# SYM Bonus X Parts Hub 🏍️
+
+An online motorcycle parts shopping application designed for SYM Bonus X motorcycle essentials. This project demonstrates the integration of a browser-based shopping interface, a Node.js API, and a compiled GnuCOBOL checkout program.
+
+## Project Overview
+
+SYM Bonus X Parts Hub allows customers to browse motorcycle parts, view prices and available stock, add products to a shopping basket, and place an order.
+
+The application uses Node.js to handle API requests and GnuCOBOL to perform the actual checkout calculations and inventory validation.
+
+## Project Objectives
+
+- Develop an online shopping interface for motorcycle parts.
+- Display product information, prices, and available quantities.
+- Allow customers to select products and quantities.
+- Calculate order totals using a GnuCOBOL program.
+- Validate order quantities against available inventory.
+- Update product stock after a successful checkout.
+- Demonstrate communication between a browser UI, Node.js API, and COBOL backend.
+
+## Product Catalog
+
+The application includes the following sample motorcycle parts:
+
+| Product | Price | Starting Stock |
+|---|---:|---:|
+| Engine Oil | ₱350.00 | 15 |
+| Spark Plug | ₱180.00 | 20 |
+| Brake Shoe | ₱250.00 | 12 |
+| Drive Chain | ₱650.00 | 10 |
+| Side Mirror | ₱300.00 | 15 |
+| LED Headlight | ₱450.00 | 20 |
+| Air Filter | ₱220.00 | 12 |
+| Brake Cable | ₱120.00 | 15 |
+
+*Note: Product prices and inventory quantities are sample values for this academic project. They are not official manufacturer pricing or a verified list of compatible OEM parts.*
+
+## Main Features
+
+### 1. Product Catalog
+- Displays motorcycle parts with product images.
+- Shows product names, prices, and available stock.
+- Provides an Add to Basket function.
+
+### 2. Shopping Basket
+- Displays selected products.
+- Allows customers to increase or decrease quantities.
+- Calculates an estimated order total.
+- Prevents selecting quantities beyond available stock.
+
+### 3. COBOL-Powered Checkout
+- Sends order information from the browser to the Node.js API.
+- Passes product quantities, prices, and stock information to the COBOL program.
+- Validates order quantities.
+- Rejects negative quantities and orders that exceed available stock.
+- Calculates the final order total.
+- Returns updated stock and checkout results to the API.
+
+### 4. Inventory Management
+- Updates stock after a successful order.
+- Provides a Reset Inventory function to restore starting quantities.
+
+### 5. Order Receipt
+- Displays the purchased products and quantities.
+- Shows individual item totals and the final order amount.
+
+## System Architecture
+
+The application follows this communication flow:
 
 ```text
-Browser UI → Node.js API → compiled GnuCOBOL checkout
++----------------------+
+|      BROWSER UI      |
+|   HTML, CSS, JS      |
++----------+-----------+
+           |
+           | HTTP API Request
+           v
++----------------------+
+|      NODE.JS API     |
+|   server.js          |
++----------+-----------+
+           |
+           | Checkout Data
+           v
++----------------------+
+|    GNUCOBOL BACKEND  |
+|     backend/shop.cbl|
++----------+-----------+
+           |
+           | Calculated Result
+           v
++----------------------+
+|      NODE.JS API     |
+| Updates Inventory    |
++----------+-----------+
+           |
+           | JSON Response
+           v
++----------------------+
+|      BROWSER UI      |
+| Displays Receipt     |
++----------------------+
 ```
 
-This is a demo only. It has no payment processing, customer accounts, or personal data. Inventory is held in the running Node process and resets when the server restarts.
+### Technology Roles
 
-## Start Here
+| Technology | Responsibility |
+|---|---|
+| HTML | Structures the shopping interface |
+| CSS | Provides layout and visual design |
+| JavaScript | Handles product display and basket interactions |
+| Node.js | Runs the API and manages server requests |
+| GnuCOBOL | Performs checkout calculations and stock validation |
 
-You do not need to install Visual Studio, Node.js, or COBOL on your computer. Work in GitHub Codespaces in your browser.
+## Project Structure
 
-**First, the three GitHub words:**
-
-- **Fork** means make your own copy of this project in your GitHub account.
-- **Codespaces** is an online coding workspace that opens in your browser.
-- **Pull** means get newer changes into a copy you already have. You do not need to pull to start.
-
-**Do these steps in order:**
-
-1. Open the [project repository](https://github.com/emaximus21/CobolwithUI_Coffeestore).
-2. Click **Fork** near the top-right, then click **Create fork**. You now have your own copy.
-3. Open your new fork. Click **Code → Codespaces → Create codespace on main**. Make sure you are on your fork, not the original repository.
-4. Wait for setup to finish. It installs Node.js and GnuCOBOL and compiles the COBOL program automatically.
-5. In the Codespaces terminal, type `npm start` and press Enter.
-6. Open port `4173` when Codespaces offers it, or select port `4173` in the **Ports** tab.
-
-The hosted [lesson](https://emaximus21.github.io/CobolwithUI_Coffeestore/) and [browser shop preview](https://emaximus21.github.io/CobolwithUI_Coffeestore/shop.html) are optional. GitHub Pages cannot run the Node API or COBOL, so use your Codespace for the real checkout.
-
-## If You Edit COBOL
-
-After changing `backend/shop.cbl`, rebuild it before testing:
-
-```sh
-npm run build:cobol
+```text
+sym-bonus-x-parts-hub/
+│
+├── backend/
+│   ├── shop.cbl
+│   └── shop
+│
+├── images/
+│   ├── sym-bonus-x-hero.png
+│   ├── engine-oil.png
+│   ├── spark-plug.png
+│   ├── brake-shoe.png
+│   ├── drive-chain.png
+│   ├── side-mirror.png
+│   ├── led-headlight.png
+│   ├── air-filter.png
+│   └── brake-cable.png
+│
+├── scripts/
+│   └── build-cobol.sh
+│
+├── index.html
+├── styles.css
+├── app.js
+├── server.js
+├── package.json
+├── package-lock.json
+└── README.md
 ```
 
-Then restart the app with `npm start`. Check `GET /api/status` to confirm that the compiled COBOL program is connected. If `cobc` is missing, use **Codespaces: Rebuild Container** from the Command Palette.
+## Requirements
 
-## Classroom Stages
+Make sure the development environment has:
 
-1. **UI:** work in `index.html`, `styles.css`, and `app.js`. The browser loads products from the API, keeps basket changes local, and submits the basket only when Place order is selected. Opening `index.html` directly is a labeled browser-only preview; its checkout is disabled.
-2. **API:** work in `server.js`. The Node server binds to `0.0.0.0:4173`, serves the UI, validates the request shape, and passes the current catalog, stock, and quantities to the COBOL executable. It updates stock only after a valid COBOL result.
-3. **COBOL:** work in `backend/shop.cbl`. It validates order quantities against stock, rejects an oversell, calculates remaining stock and total cents, and writes a machine-readable result for the API. Rebuild with `npm run build:cobol`.
+- Node.js
+- npm
+- GnuCOBOL compiler (`cobc`)
+- Git
 
-## Catalog
+## Installation and Setup
 
-| Product | Price | Starting stock |
-| --- | ---: | ---: |
-| Espresso machine | $185.00 | 8 |
-| Ceramic mug | $12.50 | 12 |
-| Coffee beans | $16.00 | 20 |
+### 1. Clone the repository
 
-Adding an item changes only the basket. Stock changes after a successful checkout response.
+```bash
+git clone https://github.com/roj-24/sym-bonus-x-parts-hub.git
+cd sym-bonus-x-parts-hub
+```
 
-## API Contract
+### 2. Install dependencies
 
-- `GET /api/status` runs the compiled COBOL health check. A connected response is `{"api":"connected","cobolConnected":true}`. If the executable is missing or fails, the API reports an error and build instructions; it never replaces COBOL calculations with JavaScript.
-- `GET /api/products` returns `{ "products": [{ "id", "name", "priceCents", "stock" }] }`.
-- `POST /api/checkout` accepts `{ "items": [{ "id": "espresso-machine", "quantity": 2 }] }`.
-- `POST /api/reset` restores the starting stock for all products and returns the refreshed product list. The Reset stock button uses this route, so the browser and API stay in sync.
-- A successful order returns receipt `items` with quantities and line totals, updated `products`, and `totalCents`. For two espresso machines the response has stock `6` and total `37000`.
-- Invalid requests return `400`; stock conflicts return `409`; an unavailable COBOL executable returns `503`. Failed orders do not update stock.
+```bash
+npm install
+```
 
-The API and COBOL program exchange one fixed-width input record per catalog product. Each record contains a signed six-digit quantity, eight-digit unit price in cents, and six-digit stock. COBOL returns either an error or the three remaining-stock values and total cents.
+### 3. Compile the COBOL program
 
-## Project Map
+```bash
+bash scripts/build-cobol.sh
+```
 
-The default `main` branch is the working app. The separate `gh-pages` branch publishes the lesson site, so its files do not appear in the Codespaces project workspace.
+### 4. Start the application
 
-- **UI:** `index.html`, `styles.css`, and `app.js`
-- **API:** `server.js`
-- **COBOL checkout:** `backend/shop.cbl`
-- **Codespaces setup:** `.devcontainer/`
+```bash
+npm start
+```
+
+Open the forwarded application port in your browser:
+
+```text
+http://localhost:4173
+```
+
+When using GitHub Codespaces, open the forwarded port 4173 from the Ports panel.
+
+## Testing the Application
+
+The following tests can be performed:
+
+| Test | Expected Result |
+|---|---|
+| Open the shop | Product catalog is displayed |
+| Add a product to basket | Basket quantity increases |
+| Increase or decrease quantity | Basket and estimated total update |
+| Place a valid order | COBOL processes the checkout |
+| Order exceeds available stock | Checkout is rejected |
+| Submit a negative quantity through the API | Checkout is rejected |
+| Complete a successful order | Inventory decreases |
+| Reset inventory | Starting stock is restored |
+
+### COBOL Health Check
+
+The compiled COBOL program can be checked using:
+
+```bash
+./backend/shop --health
+```
+
+Expected output:
+
+```text
+COBOL_READY
+```
+
+## Academic Project Information
+
+**Project Name:** SYM Bonus X Parts Hub
+
+**Project Type:** Online Shopping Web Application
+
+**Backend Integration:** Node.js and GnuCOBOL
+
+**Primary Demonstration:** Browser UI → Node.js API → Compiled GnuCOBOL Checkout
+
+**GitHub Repository:**  
+https://github.com/roj-24/sym-bonus-x-parts-hub
+
+## Learning Resources
+
+**Microsoft Learn Badge:**  
+Add your completed Microsoft Learn badge or profile link here.
+
+## Disclaimer
+
+This application is an academic demonstration project. It does not process real payments or represent an official SYM online store. Product prices, quantities, and images are provided for demonstration purposes.
+
+---
+
+**SYM Bonus X Parts Hub**  
+*Built for motorcycle riders. Powered by technology.*
